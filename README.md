@@ -6,7 +6,7 @@ Detects risky AWS security changes and fixes them automatically.
 
 ## The problem
 
-WRITE YOUR ANSWER HERE
+In AWS, one small mistake can expose a whole system. If SSH is open to the entire internet, attackers can keep trying to break into the server, and a public S3 bucket can leak private files. People may not notice these mistakes for hours, so this project detects them, fixes them automatically and records what happened.
 
 ## How it will work
 
