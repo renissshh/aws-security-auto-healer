@@ -1,0 +1,67 @@
+{
+  "version": "0",
+  "id": "00000000-0000-0000-0000-000000000000",
+  "detail-type": "AWS API Call via CloudTrail",
+  "source": "aws.ec2",
+  "account": "111122223333",
+  "time": "2026-12-26T04:19:41Z",
+  "region": "ap-south-1",
+  "resources": [],
+  "detail": {
+    "eventVersion": "1.11",
+    "userIdentity": {
+      "type": "IAMUser",
+      "arn": "arn:aws:iam::111122223333:user/example-admin",
+      "accountId": "111122223333",
+      "userName": "example-admin"
+    },
+    "eventTime": "2026-12-26T04:19:41Z",
+    "eventSource": "ec2.amazonaws.com",
+    "eventName": "AuthorizeSecurityGroupIngress",
+    "awsRegion": "ap-south-1",
+    "sourceIPAddress": "203.0.113.10",
+    "requestParameters": {
+      "ipPermissions": {
+        "items": [
+          {
+            "ipProtocol": "tcp",
+            "fromPort": 22,
+            "toPort": 22,
+            "groups": {},
+            "ipRanges": {
+              "items": [
+                {
+                  "cidrIp": "0.0.0.0/0"
+                }
+              ]
+            },
+            "ipv6Ranges": {},
+            "prefixListIds": {}
+          }
+        ]
+      },
+      "groupName": "auto-healer-test"
+    },
+    "responseElements": {
+      "_return": true,
+      "securityGroupRuleSet": {
+        "items": [
+          {
+            "groupOwnerId": "111122223333",
+            "groupId": "sg-0123456789abcdef0",
+            "securityGroupRuleId": "sgr-0123456789abcdef0",
+            "isEgress": false,
+            "ipProtocol": "tcp",
+            "fromPort": 22,
+            "toPort": 22,
+            "cidrIpv4": "0.0.0.0/0"
+          }
+        ]
+      }
+    },
+    "readOnly": false,
+    "eventType": "AwsApiCall",
+    "managementEvent": true,
+    "eventCategory": "Management"
+  }
+}
