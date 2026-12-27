@@ -32,5 +32,3 @@ flowchart LR
 
 ## Tech stack
 
-AWS Lambda, EventBridge, CloudTrail, DynamoDB, SNS, SQS, Python, Terraform, GitHub Actions
-In AWS, one small mistake can expose a whole system. If SSH is open to the entire internet, attackers can keep trying to break into the server, and a public S3 bucket can leak private files. People may not notice these mistakes for hours, so this project detects them, fixes them automatically and records what happened.
