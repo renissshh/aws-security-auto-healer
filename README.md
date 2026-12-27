@@ -32,3 +32,4 @@ flowchart LR
 
 ## Tech stack
 
+AWS Lambda, EventBridge, CloudTrail, DynamoDB, SNS, SQS, Python, Terraform, GitHub Actions
