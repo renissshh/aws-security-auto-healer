@@ -22,8 +22,8 @@ flowchart LR
 
 ## Planned features
 
-- [ ] Detect SSH open to the internet
-- [ ] Close the open SSH rule automatically
+- [x] Detect SSH open to the internet
+- [x] Close the open SSH rule automatically
 - [ ] Detect and block public S3 buckets
 - [ ] Dry-run mode and approved exceptions
 - [ ] Audit log and email alerts
