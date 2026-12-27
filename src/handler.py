@@ -23,3 +23,15 @@ def find_risky_rules(event):
     response = event["detail"].get("responseElements") or {}
     rules = response.get("securityGroupRuleSet", {}).get("items", [])
     return [rule for rule in rules if is_risky(rule)]
+
+def lambda_handler(event, context):
+    """Report risky SSH rules. Dry run: nothing is changed."""
+    risky_rules = find_risky_rules(event)
+
+    for rule in risky_rules:
+        print(f"DRY RUN: would remove {rule['securityGroupRuleId']} from {rule['groupId']}")
+
+    if not risky_rules:
+        print("No risky SSH rules found")
+
+    return {"dry_run": True, "risky_rules": len(risky_rules)}
