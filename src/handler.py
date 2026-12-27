@@ -1,3 +1,7 @@
+import os
+
+import boto3
+
 SSH_PORT = 22
 OPEN_TO_WORLD = {"0.0.0.0/0", "::/0"}
 
@@ -24,14 +28,25 @@ def find_risky_rules(event):
     rules = response.get("securityGroupRuleSet", {}).get("items", [])
     return [rule for rule in rules if is_risky(rule)]
 
+
 def lambda_handler(event, context):
-    """Report risky SSH rules. Dry run: nothing is changed."""
+    """Remove risky SSH rules, or only report them in dry-run mode."""
+    dry_run = os.environ.get("DRY_RUN", "true").lower() != "false"
     risky_rules = find_risky_rules(event)
 
     for rule in risky_rules:
-        print(f"DRY RUN: would remove {rule['securityGroupRuleId']} from {rule['groupId']}")
+        rule_id = rule["securityGroupRuleId"]
+        group_id = rule["groupId"]
+
+        if dry_run:
+            print(f"DRY RUN: would remove {rule_id} from {group_id}")
+        else:
+            boto3.client("ec2").revoke_security_group_ingress(
+                GroupId=group_id, SecurityGroupRuleIds=[rule_id]
+            )
+            print(f"FIXED: removed {rule_id} from {group_id}")
 
     if not risky_rules:
         print("No risky SSH rules found")
 
-    return {"dry_run": True, "risky_rules": len(risky_rules)}
+    return {"dry_run": dry_run, "risky_rules": len(risky_rules)}
