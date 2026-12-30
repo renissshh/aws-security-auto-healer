@@ -2,3 +2,7 @@ alert_email       = "you@example.com"
 trail_bucket_name = "my-cloudtrail-logs-unique-name"
 test_bucket_name  = "auto-healer-test-unique-name"
 dry_run           = true
+
+# Repositories created since mid-2026 use this format, with the numeric owner and repository IDs.
+# Older ones use "repo:OWNER/REPO:ref:refs/heads/main".
+github_subject = "repo:OWNER@OWNER_ID/REPO@REPO_ID:ref:refs/heads/main"

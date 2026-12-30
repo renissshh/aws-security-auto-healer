@@ -29,3 +29,8 @@ variable "dry_run" {
   type        = bool
   default     = true
 }
+
+variable "github_subject" {
+  description = "The only GitHub repository and branch allowed to deploy, in GitHub's OIDC subject format"
+  type        = string
+}

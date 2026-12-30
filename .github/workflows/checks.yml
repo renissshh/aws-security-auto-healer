@@ -1,4 +1,4 @@
-name: Checks
+name: Checks and deploy
 
 on:
   push:
@@ -31,3 +31,26 @@ jobs:
       - run: terraform fmt -check
       - run: terraform init -backend=false
       - run: terraform validate
+
+  deploy:
+    needs: [python, terraform]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency: deploy
+    permissions:
+      contents: read
+      id-token: write # lets this job ask AWS for short-lived credentials
+    steps:
+      - uses: actions/checkout@v7
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ap-south-1
+          mask-aws-account-id: true
+      - run: cd src && zip -r ../code.zip . -i '*.py'
+      - name: Update both healers
+        run: |
+          for name in auto-healer-ssh auto-healer-s3; do
+            aws lambda update-function-code --function-name "$name" --zip-file fileb://code.zip --query LastUpdateStatus
+            aws lambda wait function-updated --function-name "$name"
+          done

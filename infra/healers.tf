@@ -136,6 +136,11 @@ resource "aws_lambda_function" "healer" {
     }
   }
 
+  # After the first apply, GitHub Actions deploys the code and Terraform manages everything else.
+  lifecycle {
+    ignore_changes = [filename, source_code_hash]
+  }
+
   depends_on = [aws_iam_role_policy.shared, aws_iam_role_policy.healer]
 }
 
