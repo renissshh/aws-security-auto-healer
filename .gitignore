@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Terraform: state and settings can hold private account details
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+infra/build/
+infra/imports.tf

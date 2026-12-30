@@ -1,0 +1,23 @@
+{
+  "version": "0",
+  "id": "00000000-0000-0000-0000-000000000000",
+  "detail-type": "AWS API Call via CloudTrail",
+  "source": "aws.s3",
+  "account": "000000000000",
+  "region": "ap-south-1",
+  "resources": [],
+  "detail": {
+    "userIdentity": {
+      "type": "IAMUser",
+      "userName": "example-admin"
+    },
+    "eventTime": "2026-12-26T04:19:41Z",
+    "eventSource": "s3.amazonaws.com",
+    "eventName": "DeleteBucketPublicAccessBlock",
+    "awsRegion": "ap-south-1",
+    "requestParameters": {
+      "bucketName": "auto-healer-test-example"
+    },
+    "responseElements": null
+  }
+}

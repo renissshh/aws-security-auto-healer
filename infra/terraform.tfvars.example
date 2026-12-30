@@ -1,0 +1,4 @@
+alert_email       = "you@example.com"
+trail_bucket_name = "my-cloudtrail-logs-unique-name"
+test_bucket_name  = "auto-healer-test-unique-name"
+dry_run           = true
