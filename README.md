@@ -15,6 +15,22 @@ I broke two test resources on purpose, 20 times each. All 40 problems were fixed
 
 Time runs from the change until the fix is finished. CloudTrail drops fractions of a second, so real times can be up to 1 second shorter. Raw data: [results/fix-times.csv](results/fix-times.csv). Script: [scripts/measure.py](scripts/measure.py).
 
+## See it working
+
+I opened RDP (port 3389) to the internet on a test security group. The rule was removed and this email arrived (user name hidden):
+
+![Alert email: SSH or RDP open to the internet, status FIXED, 4.1 seconds](docs/alert-email.png)
+
+The same fix in the Lambda log, shortened:
+
+```text
+problem: SSH or RDP open to the internet | changed_at: 2026-12-31T14:53:03Z | status: FIXED | seconds_to_fix: 4.1
+```
+
+Every push is tested first and deployed only if the checks pass:
+
+![GitHub Actions run: python, terraform and deploy all passed](docs/github-checks.png)
+
 ## The problem
 
 In AWS, one small mistake can expose a whole system. If SSH is open to the entire internet, attackers can keep trying to break into the server, and a public S3 bucket can leak private files. People may not notice these mistakes for hours, so this project detects them, fixes them automatically and records what happened.
