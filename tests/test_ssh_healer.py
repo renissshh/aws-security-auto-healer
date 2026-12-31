@@ -47,6 +47,7 @@ class FakeEC2:
         ({"IpProtocol": "-1", "FromPort": -1, "ToPort": -1}, True),
         ({"CidrIpv4": "203.0.113.10/32"}, False),
         ({"FromPort": 443, "ToPort": 443}, False),
+        ({"FromPort": 3389, "ToPort": 3389}, True),
         ({"IpProtocol": "udp"}, False),
         ({"IsEgress": True}, False),
     ],

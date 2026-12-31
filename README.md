@@ -87,7 +87,8 @@ To remove everything, empty the CloudTrail log bucket and run `terraform destroy
 ## Limits
 
 - It reacts to changes. It does not scan for problems that already existed.
-- It covers one region (Mumbai) and two kinds of problem.
+- It covers one region (Mumbai) and three kinds of problem: open SSH, open RDP and weakened S3 public access protection.
+- RDP detection (port 3389) was added after the measurements above, so those times cover SSH and S3 only.
 - For S3, it protects the public access block. It does not inspect bucket policies or files.
 - Anyone who can edit tags can mark a resource as an exception, so tagging rights need care.
 - It has been tested on demo resources, not in production.

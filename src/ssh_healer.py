@@ -1,4 +1,4 @@
-"""Finds SSH rules that are open to the whole internet and removes them."""
+"""Finds SSH and RDP rules that are open to the whole internet and removes them."""
 
 import boto3
 from botocore.exceptions import ClientError
@@ -6,11 +6,12 @@ from botocore.exceptions import ClientError
 from common import choose_action, handle_finding
 
 SSH_PORT = 22
+RDP_PORT = 3389
 OPEN_TO_WORLD = {"0.0.0.0/0", "::/0"}
 
 
 def is_risky(rule):
-    """Return True if this rule opens SSH to the whole internet."""
+    """Return True if this rule opens SSH or RDP to the whole internet."""
     if rule["IsEgress"]:
         return False
 
@@ -19,10 +20,15 @@ def is_risky(rule):
         return False
 
     protocol = rule["IpProtocol"]
-    if protocol == "-1":  # -1 means all traffic, so SSH is included
+    if protocol == "-1":  # -1 means all traffic, so SSH and RDP are included
         return True
 
-    return protocol == "tcp" and rule["FromPort"] <= SSH_PORT <= rule["ToPort"]
+    if protocol != "tcp":
+        return False
+
+    ssh_open = rule["FromPort"] <= SSH_PORT <= rule["ToPort"]
+    rdp_open = rule["FromPort"] <= RDP_PORT <= rule["ToPort"]
+    return ssh_open or rdp_open
 
 
 def get_group_id(event):
@@ -65,7 +71,7 @@ def lambda_handler(event, context):
     ec2 = boto3.client("ec2")
     risky_rules = find_risky_rules(ec2, group_id)
     if not risky_rules:
-        print(f"No open SSH rules in {group_id}")
+        print(f"No open SSH or RDP rules in {group_id}")
         return []
 
     group = ec2.describe_security_groups(GroupIds=[group_id])["SecurityGroups"][0]
@@ -77,7 +83,7 @@ def lambda_handler(event, context):
             handle_finding(
                 event,
                 resource=f"{group_id}/{rule_id}",
-                problem="SSH open to the internet",
+                problem="SSH or RDP open to the internet",
                 action=action,
                 fix=lambda: remove_rule(ec2, group_id, rule_id),
             )
